@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madhu & Chandan — Wedding Invitation</title>
+
+  <!-- Google Fonts for Luxury Indian Wedding Stationery -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldRoyal: '#092B22',
+            emeraldDeep: '#051B15',
+            emeraldCard: '#0E3B2E',
+            ivoryWarm: '#F9F4EA',
+            ivoryPaper: '#F3EBDD',
+            goldAntique: '#C5A059',
+            goldBright: '#E5C47B',
+            goldDark: '#8F6B29',
+            crimsonAccent: '#7A1C24'
+          },
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Linked CSS File -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="paper-pattern antialiased selection:bg-emeraldRoyal selection:text-goldBright">
+
+  <!-- ===================================================================== -->
+  <!-- 1. INTRO WAX-SEAL CURTAIN OVERLAY ("TAP SEAL TO OPEN")                -->
+  <!-- ===================================================================== -->
+  <div id="sealOverlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+    <!-- Left & Right Split Curtain Panels -->
+    <div id="curtainLeft" class="curtain-panel absolute inset-y-0 left-0 w-1/2 emerald-curtain-bg border-r border-goldAntique/30"></div>
+    <div id="curtainRight" class="curtain-panel absolute inset-y-0 right-0 w-1/2 emerald-curtain-bg border-l border-goldAntique/30"></div>
+
+    <!-- Starlight / Gold Dust Particles Container -->
+    <div id="sealParticles" class="absolute inset-0 pointer-events-none"></div>
+
+    <!-- Sunburst Light Beams on Open -->
+    <div id="sunburstBeam" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-700 flex items-center justify-center">
+      <div class="w-[140vmax] h-[140vmax] rounded-full bg-[repeating-conic-gradient(from_0deg,rgba(229,196,123,0.22)_0deg_8deg,transparent_8deg_18deg)] animate-spin-slow"></div>
+    </div>
+
+    <!-- Center Seal Content -->
+    <div id="sealContent" class="relative z-10 flex flex-col items-center text-center px-6 max-w-lg mx-auto transition-all duration-700">
+      <!-- Sacred Royal Lotus & Kalash Emblem -->
+      <div class="mb-5 relative">
+        <div class="absolute inset-0 bg-goldAntique/20 blur-2xl rounded-full"></div>
+        <svg class="w-32 h-32 sm:w-40 sm:h-40 relative drop-shadow-[0_6px_18px_rgba(229,196,123,0.35)]" viewBox="0 0 200 200" fill="none">
+          <!-- Outer Halo Arch -->
+          <circle cx="100" cy="100" r="88" stroke="#C5A059" stroke-width="1" stroke-dasharray="4 4" opacity="0.65" />
+          <circle cx="100" cy="100" r="78" stroke="#E5C47B" stroke-width="1.5" opacity="0.85" />
+          <!-- Sacred Lotus Petals -->
+          <path d="M100 34C112 58 118 82 100 105C82 82 88 58 100 34Z" fill="url(#goldGrad)" />
+          <path d="M100 105C118 84 142 74 156 86C142 106 120 112 100 105Z" fill="url(#goldGrad)" opacity="0.9" />
+          <path d="M100 105C82 84 58 74 44 86C58 106 80 112 100 105Z" fill="url(#goldGrad)" opacity="0.9" />
+          <path d="M100 108C125 102 152 108 162 124C140 132 118 124 100 108Z" fill="url(#goldGrad)" opacity="0.75" />
+          <path d="M100 108C75 102 48 108 38 124C60 132 82 124 100 108Z" fill="url(#goldGrad)" opacity="0.75" />
+          <!-- Auspicious Swastik / Om Star Center -->
+          <circle cx="100" cy="136" r="18" fill="#092B22" stroke="#E5C47B" stroke-width="1.5" />
+          <text x="100" y="143" text-anchor="middle" fill="#E5C47B" font-size="18" font-family="serif">ॐ</text>
+          <defs>
+            <linearGradient id="goldGrad" x1="40" y1="34" x2="160" y2="140" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFF0C2" />
+              <stop offset="0.5" stop-color="#D4AF37" />
+              <stop offset="1" stop-color="#8F6B29" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Sanskrit Invocation -->
+      <p class="text-goldBright/90 text-sm sm:text-base tracking-[0.22em] font-medium mb-1">
+        ॥ श्री गणेशाय नमः ॥
+      </p>
+      <p class="font-sans text-[11px] sm:text-xs tracking-[0.28em] uppercase text-ivoryWarm/75 mb-3">
+        YOU ARE CORDIALLY INVITED
+      </p>
+
+      <!-- Couple Script Names -->
+      <h1 class="font-script text-5xl sm:text-6xl text-goldBright drop-shadow-sm mb-8" data-bind="coupleNamesDisplay">
+        Madhu & Chandan
+      </h1>
+
+      <!-- Interactive Wax Seal Button -->
+      <button id="openSealBtn" type="button" aria-label="Tap Seal to Open Invitation" class="group relative flex flex-col items-center focus:outline-none cursor-pointer">
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+          <!-- Outer Animated Halo -->
+          <div class="absolute inset-0 rounded-full border border-goldBright/45 animate-halo"></div>
+          <!-- Rotating Mandala Ring -->
+          <svg class="absolute inset-0 w-full h-full animate-spin-slow text-goldBright/80" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="0.8" />
+            <g stroke="currentColor" stroke-width="1">
+              <line x1="60" y1="2" x2="60" y2="10" />
+              <line x1="60" y1="110" x2="60" y2="118" />
+              <line x1="2" y1="60" x2="10" y2="60" />
+              <line x1="110" y1="60" x2="118" y2="60" />
+              <line x1="19" y1="19" x2="25" y2="25" />
+              <line x1="95" y1="95" x2="101" y2="101" />
+              <line x1="101" y1="19" x2="95" y2="25" />
+              <line x1="25" y1="95" x2="19" y2="101" />
+            </g>
+          </svg>
+          <!-- Inner Embossed Emerald & Gold Wax Seal -->
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#165745] via-[#0A3026] to-[#051B15] border-2 border-goldBright shadow-[0_0_25px_rgba(229,196,123,0.45)] flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+            <span class="font-script text-2xl sm:text-3xl text-goldBright tracking-wider" data-bind="coupleInitials">
+              M & C
+            </span>
+          </div>
+        </div>
+
+        <!-- Pill CTA -->
+        <span class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-emeraldCard/90 border border-goldBright/60 text-goldBright font-sans text-[11px] font-semibold tracking-[0.24em] uppercase shadow-lg group-hover:bg-goldAntique group-hover:text-emeraldDeep transition-all duration-300">
+          <span>✦</span> TAP SEAL TO OPEN <span>✦</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING CONTROLS: AUDIO PLAYER & QUICK CUSTOMIZER                    -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+    <!-- Quick Customize Drawer Button -->
+    
+
+    <!-- Background Audio Toggle Button -->
+    <button id="audioToggleBtn" type="button" title="Play / Pause Wedding Music" class="h-11 px-4 rounded-full bg-emeraldRoyal text-goldBright border border-goldAntique/80 shadow-xl flex items-center gap-2.5 hover:bg-emeraldCard transition-all cursor-pointer">
+      <div id="eqIndicator" class="flex items-end gap-1 h-4 eq-paused">
+        <span class="eq-bar" style="animation-delay: 0s;"></span>
+        <span class="eq-bar" style="animation-delay: 0.2s;"></span>
+        <span class="eq-bar" style="animation-delay: 0.4s;"></span>
+        <span class="eq-bar" style="animation-delay: 0.15s;"></span>
+      </div>
+      <span id="audioLabel" class="font-sans text-[11px] font-semibold tracking-wider uppercase">Music Off</span>
+    </button>
+  </div>
+
+  <!-- Optional Custom MP3 Audio Element (Used if user sets audioUrl) -->
+  <audio id="bgAudioElement" loop preload="auto"></audio>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN INVITATION CONTENT                                               -->
+  <!-- ===================================================================== -->
+  <main id="mainInvitation" class="relative">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 2. HERO SECTION                                                     -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center overflow-hidden border-b border-goldAntique/25">
+      <!-- Top Decorative Corner Botanicals -->
+      <svg class="w-44 h-44 sm:w-64 sm:h-64 text-goldAntique/35 absolute -top-4 -left-4 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <path d="M0 0C70 10 120 55 145 125M0 35C55 40 95 75 115 135M25 0C35 55 65 95 125 110" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="145" cy="125" r="4" fill="currentColor" />
+        <circle cx="115" cy="135" r="3" fill="currentColor" />
+      </svg>
+      <svg class="w-44 h-44 sm:w-64 sm:h-64 text-goldAntique/35 absolute -top-4 -right-4 rotate-90 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <path d="M0 0C70 10 120 55 145 125M0 35C55 40 95 75 115 135M25 0C35 55 65 95 125 110" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="145" cy="125" r="4" fill="currentColor" />
+      </svg>
+
+      <!-- Hashtag Pill -->
+      <div class="reveal-up inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white/80 border border-goldAntique/50 shadow-sm mb-6">
+        <span class="text-goldAntique text-xs">✦</span>
+        <span class="font-sans text-xs sm:text-sm font-medium tracking-wider text-emeraldRoyal" data-bind="hashtag">#MadhuWedsChandan</span>
+        <span class="text-goldAntique text-xs">✦</span>
+      </div>
+
+      <!-- Large Calligraphic Couple Names -->
+      <div class="reveal-up max-w-2xl mx-auto mb-6">
+        <h2 class="font-script text-6xl sm:text-7xl md:text-8xl text-emeraldRoyal leading-none" data-bind="brideName">
+          Madhu
+        </h2>
+        <div class="flex items-center justify-center gap-3 my-1">
+          <span class="h-[1px] w-12 bg-goldAntique/60"></span>
+          <span class="font-serif italic text-2xl sm:text-3xl text-goldDark">&</span>
+          <span class="h-[1px] w-12 bg-goldAntique/60"></span>
+        </div>
+        <h2 class="font-script text-6xl sm:text-7xl md:text-8xl text-emeraldRoyal leading-none" data-bind="groomName">
+          Chandan
+        </h2>
+      </div>
+
+      <!-- Arched Sacred Couple Portrait / Varmala Frame -->
+      <div class="reveal-up relative max-w-xs sm:max-w-sm w-full mx-auto mt-2">
+        <div class="p-2.5 royal-arch bg-gradient-to-b from-goldAntique/60 via-goldBright/40 to-goldAntique/70 shadow-2xl">
+          <div class="relative royal-arch overflow-hidden bg-emeraldRoyal aspect-[4/5]">
+            <img
+              id="heroCoupleImage"
+              src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/600x750/092B22/E5C47B?text=Aarav+%26+Riya'"
+              alt="Couple Portrait"
+              class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 inset-x-0 text-center px-4">
+              <p class="font-serif italic text-ivoryWarm/95 text-base sm:text-lg" data-bind="displayDate">
+                06 December 2026
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Scroll Down Indicator -->
+        <a href="#invitationCard" class="inline-flex items-center gap-2 -mt-5 relative z-10 px-5 py-2 rounded-full bg-ivoryWarm border border-goldAntique shadow-md font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-emeraldRoyal hover:bg-emeraldRoyal hover:text-goldBright transition-colors">
+          <span>Scroll Down To See Details</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 3. FORMAL INVITATION CARD ("WE CORDIALLY INVITE YOU")               -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="invitationCard" class="py-16 sm:py-24 px-4">
+      <div class="reveal-up max-w-xl mx-auto">
+        <!-- Outer Arch Card -->
+        <div class="royal-arch bg-[#FCF9F2] p-3 sm:p-4 gold-border-glow">
+          <div class="royal-arch border border-goldAntique/55 px-6 sm:px-12 py-12 sm:py-16 text-center relative overflow-hidden">
+
+            <!-- Lord Ganesha Motif -->
+            <div class="flex flex-col items-center mb-4">
+              <div class="w-16 h-16 rounded-full bg-emeraldRoyal/5 border border-goldAntique/40 flex items-center justify-center mb-3">
+                <svg class="w-10 h-10 text-crimsonAccent" viewBox="0 0 64 64" fill="currentColor">
+                  <path d="M32 6c-4 0-7 3-7 7 0 2 1 4 3 5-5 2-9 7-9 13 0 5 3 9 7 11-1 3-1 7 2 10 2 2 5 3 8 3 4 0 7-3 7-6 0-2-2-4-4-4s-3 1-3 3c0 1 1 2 2 2-1 1-3 1-4 0-2-1-2-4-1-6 4-2 7-6 7-11 0-6-4-11-9-13 2-1 3-3 3-5 0-4-3-7-7-7zm0 4c2 0 3 1 3 3s-1 3-3 3-3-1-3-3 1-3 3-3z"/>
+                </svg>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-goldDark font-semibold tracking-wider">
+                <span>॥ श्री गणेशाय नमः ॥</span>
+                <span>•</span>
+                <span>॥ ॐ नमः शिवाय ॥</span>
+              </div>
+              <p class="mt-3 text-xs sm:text-sm text-emeraldRoyal/80 leading-relaxed max-w-xs mx-auto">
+                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br />
+                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+              </p>
+            </div>
+
+            <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-goldAntique to-transparent mx-auto my-6"></div>
+
+            <!-- Formal Wording -->
+            <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.14em] uppercase text-emeraldRoyal font-semibold">
+              We Cordially Invite You
+            </h3>
+            <p class="mt-3 text-base sm:text-lg text-stone-600 max-w-md mx-auto leading-relaxed">
+              We solicit your gracious presence & blessings on the auspicious occasion of the Wedding Ceremony of our beloved son
+            </p>
+
+            <!-- Bride Name & Parents -->
+            <div>
+              <span class="font-sans text-[10px] tracking-[0.25em] uppercase text-goldDark font-semibold">Ayushmati</span>
+              <h4 class="font-script text-5xl sm:text-6xl text-emeraldRoyal mt-1" data-bind="brideName">Madhu</h4>
+              <p class="mt-2 text-xs sm:text-sm text-stone-600 max-w-sm mx-auto">
+                <span class="inline-block px-2 py-0.5 rounded bg-goldAntique/15 text-goldDark font-sans text-[10px] font-semibold uppercase mr-1">D/o</span>
+                <span data-bind="brideParents">Mr. Chittaranjan Behera & Mrs. Manorama Behera</span>
+                <span class="block text-stone-500 mt-0.5" data-bind="brideCity">of Bardangua, Khunta Mayurbhanj</span>
+              </p>
+            </div>
+
+            <!-- "WITH" Divider -->
+            <div class="my-6 flex items-center justify-center gap-3">
+              <span class="h-[1px] w-14 bg-goldAntique/50"></span>
+              <span class="w-11 h-11 rounded-full border border-goldAntique flex items-center justify-center font-sans text-[10px] tracking-[0.2em] text-goldDark font-semibold">
+                WITH
+              </span>
+              <span class="h-[1px] w-14 bg-goldAntique/50"></span>
+            </div>
+            
+            <!-- Groom Name & Parents -->
+            <div class="mt-7">
+              <span class="font-sans text-[10px] tracking-[0.25em] uppercase text-goldDark font-semibold">Chiranjeevi</span>
+              <h4 class="font-script text-5xl sm:text-6xl text-emeraldRoyal mt-1" data-bind="groomName">Chandan</h4>
+              <p class="mt-2 text-xs sm:text-sm text-stone-600">
+                <span class="inline-block px-2 py-0.5 rounded bg-goldAntique/15 text-goldDark font-sans text-[10px] font-semibold uppercase mr-1">S/o</span>
+                <span data-bind="groomParents">Late Saraswati Behera & Mr. Radhakrushna Behera</span>
+              </p>
+            </div>
+
+
+            <!-- Shubh Vivah Ribbon Banner -->
+            <div class="mt-8 inline-flex items-center gap-3 px-7 py-2 rounded-full bg-emeraldRoyal text-goldBright border border-goldAntique shadow-md">
+              <span class="text-xs">❖</span>
+              <span class="font-sans text-xs sm:text-sm font-semibold tracking-[0.24em] uppercase">Shubh Vivah</span>
+              <span class="text-xs">❖</span>
+            </div>
+
+            <p class="mt-4 font-serif text-xl sm:text-2xl font-semibold text-emeraldRoyal">
+              <span data-bind="displayDay">Sunday</span>, <span data-bind="displayDate">06 December 2026</span>
+            </p>
+            <p class="mt-2 italic text-stone-600 text-base">
+              Kindly grace the occasion & bless the newlyweds
+            </p>
+
+            <div class="w-20 h-[1px] bg-goldAntique/40 mx-auto my-6"></div>
+
+            <!-- Sanskrit Mangal Shloka -->
+            <p class="text-xs sm:text-sm text-goldDark/90 leading-relaxed">
+              मंगलम् भगवान विष्णुः, मंगलम् गरुडध्वजः ।<br />
+              मंगलम् पुण्डरीकाक्षः, मंगलाय तनो हरिः ॥
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 4. INTERACTIVE "SCRATCH TO REVEAL" & LIVE COUNTDOWN                 -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="py-12 sm:py-16 px-4 text-center">
+      <div class="reveal-up max-w-md mx-auto">
+        <!-- Diamond Ornament Divider -->
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <span class="h-[1px] w-20 bg-goldAntique/50"></span>
+          <span class="w-2.5 h-2.5 rotate-45 bg-crimsonAccent"></span>
+          <span class="h-[1px] w-20 bg-goldAntique/50"></span>
+        </div>
+
+        <!-- Scratch Card Box -->
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-3xl p-2 bg-white shadow-xl border border-goldAntique/60 select-none">
+          <!-- Underlying Revealed Date -->
+          <div class="w-full h-full rounded-2xl bg-[#FCF9F2] border border-goldAntique/40 flex flex-col items-center justify-center p-4">
+            <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-goldDark font-semibold">Save The Date</span>
+            <span id="scratchDayNum" class="font-serif text-6xl sm:text-7xl font-bold text-crimsonAccent leading-none my-2">06</span>
+            <span id="scratchMonthYear" class="font-sans text-xs sm:text-sm tracking-[0.22em] uppercase text-emeraldRoyal font-semibold">DECEMBER 2026</span>
+            <span class="font-script text-3xl text-goldDark mt-1" data-bind="displayDay">Sunday</span>
+          </div>
+
+          <!-- Interactive Gold Foil Canvas -->
+          <canvas id="scratchCanvas" class="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] rounded-2xl cursor-pointer touch-none transition-opacity duration-700"></canvas>
+        </div>
+
+        <p id="scratchHint" class="mt-3 font-sans text-[11px] tracking-[0.18em] uppercase text-stone-500">
+          Rub the gold foil above with your finger or mouse
+        </p>
+
+        <!-- Live Countdown Timer Cards -->
+        <div id="countdownContainer" class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-sm mx-auto">
+          <div class="rounded-2xl bg-emeraldRoyal border border-goldAntique/70 py-3.5 px-2 shadow-lg">
+            <div id="cdDays" class="font-serif text-2xl sm:text-3xl font-bold text-goldBright">00</div>
+            <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-ivoryWarm/80 mt-1">Days</div>
+          </div>
+          <div class="rounded-2xl bg-emeraldRoyal border border-goldAntique/70 py-3.5 px-2 shadow-lg">
+            <div id="cdHours" class="font-serif text-2xl sm:text-3xl font-bold text-goldBright">00</div>
+            <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-ivoryWarm/80 mt-1">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-emeraldRoyal border border-goldAntique/70 py-3.5 px-2 shadow-lg">
+            <div id="cdMins" class="font-serif text-2xl sm:text-3xl font-bold text-goldBright">00</div>
+            <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-ivoryWarm/80 mt-1">Min</div>
+          </div>
+          <div class="rounded-2xl bg-emeraldRoyal border border-goldAntique/70 py-3.5 px-2 shadow-lg">
+            <div id="cdSecs" class="font-serif text-2xl sm:text-3xl font-bold text-goldBright">00</div>
+            <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-ivoryWarm/80 mt-1">Sec</div>
+          </div>
+        </div>
+
+        <p class="mt-4 font-script text-2xl sm:text-3xl text-goldDark">
+          Until we say I do
+        </p>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 5. "OUR MOMENTS" PHOTO GALLERY                                      -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="py-16 sm:py-20 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="reveal-up mb-10">
+          <h3 class="font-serif text-3xl sm:text-4xl tracking-[0.14em] uppercase text-emeraldRoyal font-semibold">
+            Our Moments
+          </h3>
+          <p class="font-script text-2xl sm:text-3xl text-goldDark mt-1">
+            A few clicks that hold a lifetime of love and memories
+          </p>
+        </div>
+
+        <!-- 6-Photo Polaroid/Framed Grid -->
+        <div id="galleryGrid" class="reveal-up grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically via WEDDING_CONFIG.galleryPhotos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 6. "SCHEDULE OF EVENTS" (ARCHED CARDS)                              -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="py-16 sm:py-24 px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal-up text-center mb-14">
+          <h3 class="font-serif text-3xl sm:text-4xl tracking-[0.14em] uppercase text-emeraldRoyal font-semibold">
+            Schedule of Events
+          </h3>
+          <p class="font-script text-2xl sm:text-3xl text-goldDark mt-1">
+            Celebrating Love, Together
+          </p>
+        </div>
+
+        <!-- Arched Event Cards Grid -->
+        <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 justify-items-center">
+          <!-- Populated dynamically via WEDDING_CONFIG.events -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 7. "KINDLY NOTE THE VENUES" & QR DIRECTIONS                         -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="py-16 sm:py-20 px-4">
+      <div class="max-w-xl mx-auto text-center">
+        <div class="reveal-up mb-10">
+          <p class="font-script text-2xl sm:text-3xl text-goldDark">Kindly Note</p>
+          <h3 class="font-serif text-3xl sm:text-4xl tracking-[0.14em] uppercase text-emeraldRoyal font-semibold">
+            The Venues
+          </h3>
+        </div>
+
+        <!-- Featured Primary Venue Card with QR Code -->
+        <div class="reveal-up rounded-3xl bg-[#FCF9F2] p-6 sm:p-8 gold-border-glow mb-6">
+          <div class="w-11 h-11 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center mx-auto mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+          </div>
+          <p id="mainVenueSubtitle" class="font-sans text-[10px] sm:text-xs tracking-[0.22em] uppercase text-goldDark font-semibold">
+            WEDDING & RECEPTION • SUNDAY, 09TH DECEMBER
+          </p>
+          <h4 id="mainVenueName" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldRoyal mt-1 uppercase">
+            THE ROYAL PALACE GARDENS
+          </h4>
+          <p id="mainVenueAddress" class="text-sm sm:text-base text-stone-600 mt-1">
+            Bardangua, Khunta, Mayurbhanj
+          </p>
+
+          <a id="mainVenueMapLink" href="https://maps.app.goo.gl/bGubhbomuXQKg1bRA" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-emeraldRoyal text-goldBright font-sans text-xs font-semibold tracking-[0.18em] uppercase hover:bg-emeraldCard transition-colors shadow-md">
+            <span>📍 Get Directions</span>
+          </a>
+
+          <!-- QR Code Display Box -->
+          <div class="mt-6 pt-6 border-t border-goldAntique/30 flex flex-col items-center">
+            <div class="p-3 bg-white rounded-2xl border border-goldAntique/50 shadow-sm">
+              <img id="venueQrImg" src="QR.png" alt="Scan QR for Directions" class="w-32 h-32 sm:w-36 sm:h-36 rounded-lg" />
+            </div>
+            <span class="mt-2.5 font-sans text-[10px] tracking-[0.24em] uppercase text-stone-500">
+              Scan For Directions
+            </span>
+          </div>
+        </div>
+
+        <!-- Secondary Venue Cards List -->
+        <div id="secondaryVenuesList" class="reveal-up space-y-4 text-left">
+          <!-- Populated dynamically via WEDDING_CONFIG.secondaryVenues -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 8. FAMILY BLESSINGS, BEST COMPLIMENTS & CONTACT                     -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="py-12 sm:py-20 px-4">
+      <div class="max-w-xl mx-auto text-center space-y-10">
+
+        <!-- Awaiting Your Presence Velvet Emerald Banner -->
+        <div class="reveal-up">
+          <p class="font-script text-2xl sm:text-3xl text-goldDark">With Folded Hands</p>
+          <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.14em] uppercase text-emeraldRoyal font-semibold mb-5">
+            Awaiting Your Presence
+          </h3>
+
+          <div class="rounded-3xl bg-gradient-to-br from-emeraldCard via-emeraldRoyal to-emeraldDeep p-7 sm:p-9 border border-goldAntique shadow-xl text-ivoryWarm">
+            <p class="font-script text-3xl text-goldBright">Awaiting</p>
+            <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-ivoryWarm/70 mt-0.5 mb-4">
+              WITH LOVE & RESPECT
+            </p>
+            <div id="awaitingHosts" class="space-y-1.5 font-serif text-xl sm:text-2xl font-medium text-goldBright">
+              <p>Late Saraswati Bhera</p>
+              <p>Mr. Radhakrushna Behera</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- With Best Compliments From -->
+        <div class="reveal-up">
+          <h4 class="font-script text-3xl sm:text-4xl text-emeraldRoyal mb-4">
+            With Best Compliments From
+          </h4>
+          <div id="complimentsContainer" class="flex flex-wrap items-center justify-center gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+          <p class="mt-3 font-serif italic text-stone-500 text-base">
+            Family, Friends & Relatives
+          </p>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="reveal-up rounded-3xl bg-[#FCF9F2] p-6 sm:p-8 gold-border-glow">
+          <h4 class="font-serif text-xl sm:text-2xl tracking-[0.18em] uppercase text-emeraldRoyal font-semibold">
+            Contact
+          </h4>
+          <p id="familySurname" class="font-serif italic text-lg text-goldDark mt-0.5 mb-4">
+            Behera Family
+          </p>
+          <div id="contactMembers" class="space-y-1 text-base sm:text-lg text-stone-700 font-medium">
+            <!-- Populated dynamically -->
+          </div>
+          <p id="contactAddress" class="text-xs sm:text-sm text-stone-500 mt-3">
+            Bardangua, Khunta, Mayurbhanj
+          </p>
+          <div id="contactPhones" class="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- 9. ROYAL FOOTER                                                     -->
+    <!-- ------------------------------------------------------------------- -->
+    <footer class="relative bg-emeraldDeep text-ivoryWarm pt-16 pb-20 px-4 text-center overflow-hidden mt-8">
+      <!-- Subtle Mountain / Temple Silhouette Top Wave -->
+      <svg class="absolute top-0 left-0 w-full h-10 text-ivoryWarm fill-current" viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,20 L1200,52 L960,18 L720,55 L480,20 L240,50 L0,18 Z" />
+      </svg>
+
+      <div class="max-w-lg mx-auto pt-4">
+        <!-- Monogram Circle -->
+        <div class="w-16 h-16 rounded-full border border-goldBright/70 bg-emeraldRoyal/80 flex items-center justify-center mx-auto mb-5 shadow-lg">
+          <span class="font-script text-2xl text-goldBright" data-bind="coupleInitials">M & C</span>
+        </div>
+
+        <p class="font-sans text-[10px] tracking-[0.28em] uppercase text-goldBright/80">
+          WITH LOVE & BLESSINGS
+        </p>
+        <h3 class="font-script text-5xl sm:text-6xl text-goldBright mt-1 mb-4" data-bind="coupleNamesDisplay">
+          Madhu & Chandan
+        </h3>
+
+        <p class="text-sm sm:text-base text-ivoryWarm/80 leading-relaxed max-w-md mx-auto">
+          Your presence and blessings will make our celebration complete. With the grace of the Almighty, we look forward to welcoming you as <span data-bind="coupleNamesDisplay">Madhu & Chandan</span> begin their journey together.<br>Created by: Harsit Behera
+        </p>
+
+        <!-- Hashtag & Date Pill -->
+        <div class="mt-7 inline-block px-7 py-3.5 rounded-2xl bg-emeraldRoyal/90 border border-goldAntique/50">
+          <p class="font-serif italic text-lg text-goldBright" data-bind="hashtag">#MadhuWedsChandan</p>
+          <p class="font-sans text-[10px] tracking-[0.22em] uppercase text-ivoryWarm/75 mt-1">
+            <span data-bind="displayDate">06 DECEMBER 2026</span> • <span data-bind="brideCity">Khunta</span>
+          </p>
+        </div>
+
+        <!-- Back to Top -->
+        <div class="mt-8">
+          <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-goldAntique/40 text-goldBright/90 font-sans text-[10px] tracking-[0.24em] uppercase hover:bg-goldAntique hover:text-emeraldDeep transition-colors cursor-pointer">
+            <span>↑ Back To Top</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 bg-emeraldDeep/95 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-2xl w-full bg-[#FCF9F2] p-3 rounded-3xl border border-goldAntique shadow-2xl" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-emeraldRoyal text-goldBright border border-goldAntique flex items-center justify-center shadow-lg cursor-pointer">✕</button>
+      <img id="lightboxImg" src="" alt="Moment Preview" class="w-full max-h-[75vh] object-contain rounded-2xl bg-black/5" />
+      <p id="lightboxCaption" class="text-center font-script text-3xl text-emeraldRoyal py-3"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- QUICK CUSTOMIZER DRAWER (FOR EASY NAME / PHOTO / AUDIO EDITING)       -->
+  <!-- ===================================================================== -->
+  <div id="editorDrawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden justify-end">
+    <div class="w-full max-w-md bg-ivoryWarm h-full overflow-y-auto p-6 shadow-2xl border-l border-goldAntique flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-goldAntique/40">
+          <button id="closeEditorBtn" type="button" class="w-9 h-9 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center hover:bg-emeraldRoyal hover:text-white cursor-pointer">✕</button>
+        </div>
+
+        <div class="mt-5 space-y-4 font-sans text-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Groom Name</label>
+              <input id="inpGroom" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white focus:outline-none focus:border-emeraldRoyal" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Bride Name</label>
+              <input id="inpBride" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white focus:outline-none focus:border-emeraldRoyal" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Monogram Initials</label>
+              <input id="inpInitials" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Wedding Hashtag</label>
+              <input id="inpHashtag" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Display Date</label>
+              <input id="inpDisplayDate" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Day of Week</label>
+              <input id="inpDisplayDay" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Countdown Date & Time (YYYY-MM-DDTHH:MM:SS)</label>
+            <input id="inpIsoDate" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Hero Couple Photo URL</label>
+            <input id="inpHeroPhoto" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Main Venue Name</label>
+            <input id="inpVenueName" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Main Venue Address</label>
+            <input id="inpVenueAddr" type="text" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-emeraldRoyal mb-1">Custom Background Audio MP3 URL (Optional)</label>
+            <input id="inpAudioUrl" type="text" placeholder="Leave blank for built-in Sitar/Flute melody" class="w-full px-3 py-2 rounded-xl border border-goldAntique/60 bg-white" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linked JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
